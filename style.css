@@ -1,19 +1,25 @@
-/* style.css */
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     margin: 0;
     padding: 0;
     overflow-y: auto;
     overflow-x: hidden;
+    background-color: #0a0a0a;
+    color: #fff;
 }
 
+/* -------- SECTION 1 (UNTOUCHED) -------- */
 #hero {
     position: relative;
     width: 100%;
     height: 100vh;
     overflow: hidden;
 }
-
 #bg {
     position: absolute;
     top: 0;
@@ -22,12 +28,16 @@ body {
     height: 100%;
     z-index: 0; 
 }
-
-/* Styling for the Call-to-Action Button */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    top: 40%;
+}
 .cta-button {
     font-family: 'Russo One', sans-serif;
     padding: 12px 32px;
-    border: 2px solid #00ffff; /* Cyan border */
+    border: 2px solid #00ffff;
     color: white;
     background: transparent;
     border-radius: 8px;
@@ -35,11 +45,109 @@ body {
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+    text-decoration: none;
 }
-
 .cta-button:hover {
     background: #00ffff;
     color: black;
     box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
     transform: scale(1.05);
+}
+
+/* -------- SECTION 2 (ENHANCED VIEWER) -------- */
+#viewer-section {
+    position: relative;
+    padding: 4rem 1rem;
+    text-align: center;
+    background: linear-gradient(180deg, #0a0a0a 0%, #101010 100%);
+}
+
+#viewer-section h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+/* Viewer container with glow */
+#viewer-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 500px;
+    margin: 0 auto;
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2), 0 0 40px rgba(0, 255, 255, 0.1);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(6px);
+    transition: box-shadow 0.3s ease;
+}
+#viewer-container:hover {
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.3), 0 0 50px rgba(0, 255, 255, 0.2);
+}
+
+/* Background viewer (canvas or 3D) */
+#bg-viewer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Loader spinner */
+.loader {
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-left-color: #00ffff;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Loader wrapper fade */
+#loader-wrapper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(10, 10, 10, 0.7);
+    z-index: 2;
+    transition: opacity 0.5s ease;
+}
+
+/* Progress bar styles */
+.progress-bar-container {
+    width: 80%;
+    max-width: 300px;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 1rem auto 0;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+}
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00ffff, #00cccc);
+    transition: width 0.3s ease;
+}
+
+/* Fade-in animation for viewer */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.viewer-loaded {
+    animation: fadeIn 0.8s ease forwards;
 }

@@ -3,15 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Plexus | Three.js</title>
-
-    <!-- Link to your local CSS file -->
+    <title>3D Portfolio | Three.js</title>
     <link rel="stylesheet" href="./style.css">
-
-    <!-- Tailwind CSS for utility classes -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -28,33 +22,38 @@
         </div>
     </header>
 
-    <!-- Hero Section with 3D Canvas -->
+    <!-- Hero Section (Your original content -->
     <section id="hero" class="relative w-full h-screen flex justify-center items-center">
-        <!-- The canvas will be positioned absolutely within this section -->
         <canvas id="bg"></canvas>
-        
-        <!-- Centered Hero Content -->
         <div id="hero-content" class="text-center z-10 p-4">
             <h2 class="text-5xl md:text-8xl font-bold text-white mb-4" style="font-family: 'Russo One', sans-serif;">LIVING DATA</h2>
             <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-8">
                 An interactive particle network that shifts and connects in real-time. This is the future of data visualization.
             </p>
-            <button class="cta-button">
-                DISCOVER
-            </button>
+            <a href="#real-estate" class="cta-button">DISCOVER</a>
         </div>
     </section>
 
-    <!-- Placeholder for future content sections -->
-    <section id="content-placeholder" class="container mx-auto p-8 md:p-16 text-center h-screen">
-        <h3 class="text-3xl font-bold mb-4">The Network Unfolds</h3>
-        <p class="text-gray-400 max-w-2xl mx-auto">
-            Below the interactive hero, your content can continue the story of connection, technology, and innovation.
-        </p>
+    <!-- Real Estate Viewer Section (Updated with Progress Bar) -->
+    <section id="real-estate" class="relative w-full h-screen bg-gray-900 flex flex-col justify-center items-center p-4 md:p-8">
+        <div class="text-center max-w-4xl mx-auto mb-4">
+            <h3 class="text-3xl md:text-4xl font-bold mb-2">Project 01: Interactive Real Estate Viewer</h3>
+            <p class="text-gray-400">A demonstration of how 3D models can be used for immersive property visualization.</p>
+        </div>
+        <div id="viewer-container" class="relative w-full h-3/4 rounded-lg overflow-hidden shadow-2xl">
+            <canvas id="bg-viewer"></canvas>
+            <div id="viewer-loader" class="absolute top-0 left-0 w-full h-full bg-gray-800/90 flex flex-col justify-center items-center z-10 p-8">
+                <div class="loader"></div>
+                <p class="mt-4 text-lg">Loading 3D Space...</p>
+                <!-- NEW: Progress Bar -->
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+            </div>
+        </div>
     </section>
 
-
-    <!-- Three.js and GSAP -->
+    <!-- Import Maps for Libraries -->
     <script type="importmap">
         {
             "imports": {
@@ -66,8 +65,20 @@
         }
     </script>
 
-    <!-- Link to your local JavaScript file -->
-    <script type="module" src="./main.js"></script>
+    <!-- Your original hero script -->
+    <script type="module" src="./hero.js"></script>
+    
+    <!-- Script to lazy-load the viewer -->
+    <script type="module">
+        const realEstateSection = document.getElementById('real-estate');
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                import('./viewer.js');
+                observer.unobserve(realEstateSection);
+            }
+        }, { threshold: 0.1 });
+        observer.observe(realEstateSection);
+    </script>
 
 </body>
 </html>
